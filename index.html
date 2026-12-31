@@ -41,31 +41,20 @@ footer{font-size:13px;color:#53706c;padding-block:22px}
  dl{grid-template-columns:3.2em 1fr;row-gap:14px}
 }
 
-.menu{display:flex;align-items:stretch;padding-inline:max(0px,calc(50% - 470px))}
-nav{flex:1;min-width:0;padding-left:12px;gap:16px}
-#shortcut{padding-inline:16px;color:#983d20;font-weight:700;box-shadow:1px 0 #d1ded9}
-#bookings{display:block;scroll-margin-top:58px}
-#bookings a,.jump{color:#15655f;text-decoration:underline;text-underline-offset:4px;padding:0;border:none}
-.jump{display:inline-block;margin-top:10px;line-height:2}
-.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:16px}
+section:last-child{min-height:calc(100svh - 130px)}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:12px 0}
+.tools label{display:flex;align-items:center;gap:6px;font-size:15px}
 input,select,button{font:inherit;color:inherit;accent-color:#18615d}
-input[type=date],select,button{background:#fffdf8;border:1px solid #abc4be;border-radius:6px;min-height:44px;padding:6px 9px}
+input[type=date],select,button{background:#fffdf8;border:1px solid #abc4be;border-radius:6px;min-height:44px;padding:5px 8px}
 button,select{cursor:pointer}
-.tools label{display:flex;align-items:center;gap:6px}
-#summary{color:#96502c;font-size:14px;margin-block:10px}
-#bookings ol{margin:0;padding:0;list-style:none}
-#bookings li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:19px 0;border-top:1px solid #d1ded9;align-items:center}
-#bookings li a{display:inline-block;margin-right:12px}
-#bookings li p{grid-column:1/-1;color:#506a66;font-size:15px}
-#bookings .deadline{color:#9b421e;font-weight:600}
-#bookings select{font-size:16px;padding:5px;max-width:112px}
+.tools button{border:none;text-decoration:underline;font-size:14px}
+#storage-warning,.deadline{color:#96502c;font-size:14px}
+.booking{margin-top:6px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px}
+.booking strong{font-size:14px;color:#236859}
+.booking p{grid-column:1/-1;font-size:14px}
+.booking select{font-size:16px}
 select[data-done]{color:#126058;background:#e1f1ea}
-#bookings h3{font-size:17px;margin-bottom:6px}
-@media(max-width:520px){
- #bookings li{column-gap:6px}
- #bookings li a{display:block;font-size:13px}
- #shortcut{padding-inline:12px}
-}
+@media(max-width:680px){#day-0 dl{margin-top:20px}}
 </style>
 <body id="all">
 <header>
@@ -86,7 +75,6 @@ select[data-done]{color:#126058;background:#e1f1ea}
 </svg>
 </header>
 <div class="menu">
-<a id="shortcut" href="#bookings">预约清单</a>
 <nav aria-label="按行程定位">
   <a href="#day-0">出发</a>
   <a href="#day-1">1 · 老城</a>
@@ -105,10 +93,25 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <span class="day">出发日</span>
     <h2 id="title-0">启程去厦门</h2>
     <p class="route">出发准备 · 抵达厦门</p>
-    <p class="note">出发前确认机场、航站楼与酒店留房。</p>
-    <a class="jump" href="#bookings">查看预约清单 ↓</a>
+    <p class="note">出发前核对机场和航站楼。</p>
+  <div class="tools">
+    <label>出发日 <input type="date" id="departure" autocomplete="off"></label>
+    <label><input id="remember" type="checkbox" autocomplete="off">记住这台设备</label>
+    <button type="button" id="reset">清除记录</button>
+  </div>
+  <p class="route">可选填出发日期，按北京时间倒推各项提醒日。进度手动标记，仅在本机使用，默认刷新后清空。</p>
+  <p id="storage-warning" role="status"></p>
+
   </div>
   <dl>
+    <dt>出发前</dt><dd><b>确认酒店留房</b>
+      <div class="booking" id="book-stay" data-day="0" data-lead="30">
+        <strong>建议提前一个月或尽早联系</strong>
+        <select aria-label="酒店留房状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
+        <p class="deadline" hidden></p>
+        <p>酒店官方电话或预订平台 · 确认凌晨到店、前一晚留房、取消条款与退房寄存。</p>
+      </div>
+    </dd>
     <dt>傍晚</dt><dd><b>出发去机场</b><p>预留晚高峰和安检时间。</p></dd>
     <dt>夜间</dt><dd><b>飞往厦门</b><p>提前了解机场到市区的交通。</p></dd>
     <dt>备选</dt><dd><p>如遇延误，联系酒店更新抵达时间。</p></dd>
@@ -123,7 +126,7 @@ select[data-done]{color:#126058;background:#e1f1ea}
   </div>
   <dl>
     <dt>抵达后</dt><dd><b>入住补觉</b><p>睡醒再出门，今天不上岛。</p></dd>
-    <dt>午后</dt><dd><b>从八市走向老街</b><p>选两样小吃，边走边看鱼市与骑楼。</p></dd>
+    <dt>午后</dt><dd><b>从八市走向老街</b><p>八市和中山路通常无需预约。选两样小吃，边走边看鱼市与骑楼。</p></dd>
     <dt>傍晚</dt><dd><b>鹭江道看海</b><p>隔着海峡看看明天要去的小岛。</p></dd>
     <dt>备选</dt><dd><p>睡得晚就只逛八市。</p></dd>
   </dl>
@@ -134,13 +137,26 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <h2 id="title-2">鼓浪屿的一天</h2>
     <p class="route">老别墅 · 菽庄花园 · 海岸</p>
     <p class="note">上岛前先核实船票、出发码头和返程安排。</p>
-    <a class="jump" href="#bookings">查看预约清单 ↓</a>
   </div>
   <dl>
-    <dt>上午</dt><dd><b>坐船去鼓浪屿</b><p>从到达码头开始，沿老别墅的街巷慢走。</p></dd>
+    <dt>上午</dt><dd><b>坐船去鼓浪屿</b><p>从到达码头开始，沿老别墅的街巷慢走。</p>
+      <div class="booking" id="book-ferry" data-day="2" data-lead="14">
+        <strong>预售含当天 15 天 · 09:00 开放第 15 天</strong>
+        <select aria-label="鼓浪屿船票状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
+        <p class="deadline" hidden></p>
+        <p>微信小程序「屿见厦门」 · 优先查东渡客运码头 → 三丘田。先买船票，再订岛内门票。</p>
+      </div>
+    </dd>
     <dt>午间</dt><dd><b>找一家小店吃午饭</b><p>留一段休息时间，避开用餐高峰。</p></dd>
     <dt>下午</dt><dd><b>沿海边散步</b><p>找个能看到海的地方坐坐，留意返程时间。</p></dd>
-    <dt>可选</dt><dd><b>菽庄花园与钢琴博物馆</b><p>下午想多逛一处，可用这条路线替换海边散步。先核实开放情况，想登高也可改去日光岩。</p></dd>
+    <dt>可选</dt><dd><b>菽庄花园与钢琴博物馆</b><p>下午想多逛一处，可用这条路线替换海边散步。先核实开放情况，想登高也可改去日光岩。</p>
+      <div class="booking" id="book-island" data-day="2" data-lead="7">
+        <strong>建议提前 3–7 天查票</strong>
+        <select aria-label="鼓浪屿岛内门票状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
+        <p class="deadline" hidden></p>
+        <p>微信小程序「鼓浪屿核心景点」 · 日光岩、菽庄花园按需购买，钢琴博物馆在园内。公共街巷无需景点票。</p>
+      </div>
+    </dd>
     <dt>傍晚</dt><dd><b>乘船回厦门本岛</b><p>按当天船班提前到码头，晚饭回市区吃。</p></dd>
     <dt>备选</dt><dd><p>如果停航，改在本岛逛老城。若另选一天上岛，先确认船票，再替换整日安排。</p></dd>
   </dl>
@@ -151,11 +167,32 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <h2 id="title-3">山海与校园</h2>
     <p class="route">南普陀 · 厦大 · 沙坡尾</p>
     <p class="note">寺院与校园的开放及预约情况分别核实。</p>
-    <a class="jump" href="#bookings">查看预约清单 ↓</a>
   </div>
   <dl>
-    <dt>上午</dt><dd><b>南普陀慢行</b><p>控制步行强度，留出午餐时间。</p></dd>
-    <dt>下午</dt><dd><b>走进厦大校园</b><p>未约到就去沙坡尾看避风坞。</p></dd>
+    <dt>上午</dt><dd><b>南普陀慢行</b><p>控制步行强度，留出午餐时间。</p>
+      <div class="booking" id="book-temple" data-day="3" data-lead="4">
+        <strong>参考提前 4 天 · 免费分时预约</strong>
+        <select aria-label="南普陀寺状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
+        <p class="deadline" hidden></p>
+        <p>微信小程序「南普陀寺预约服务平台」 · 按预约时段携带本人有效证件原件入寺。</p>
+      </div>
+    </dd>
+    <dt>下午</dt><dd><b>走进厦大校园</b><p>未约到就去沙坡尾看避风坞。</p>
+      <div class="booking" id="book-campus" data-day="3" data-lead="3">
+        <strong>提前 3 天 · 00:00 起登记摇号</strong>
+        <select aria-label="厦门大学思明校区状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
+        <p class="deadline" hidden></p>
+        <p>微信小程序「参观厦大」或公众号「厦门大学访客预约系统」 · 尽早实名登记，按系统提示查询结果。未中签可改去沙坡尾。</p>
+      </div>
+    </dd>
+    <dt>可选</dt><dd><b>胡里山炮台</b><p>若校园未约到，可从白城沙滩步行前往。</p>
+      <div class="booking" id="book-fort" data-day="3" data-lead="3">
+        <strong>建议提前 1–3 天查票</strong>
+        <select aria-label="胡里山炮台 · 可选状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
+        <p class="deadline" hidden></p>
+        <p>微信公众号「厦门胡里山炮台」或携程、美团景区门票 · 核对开放与表演时间。</p>
+      </div>
+    </dd>
     <dt>傍晚</dt><dd><b>演武大桥观景</b><p>天气合适再去海边。</p></dd>
     <dt>备选</dt><dd><p>两处均无法预约时，从沙坡尾开始。</p></dd>
   </dl>
@@ -166,11 +203,25 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <h2 id="title-4">闽南风味</h2>
     <p class="route">传统糕点 · 特色晚餐</p>
     <p class="note">先确认适合一人的晚餐与营业时间。</p>
-    <a class="jump" href="#bookings">查看预约清单 ↓</a>
   </div>
   <dl>
+    <dt>可选</dt><dd><b>五缘湾帆船出海</b><p>天气和船班合适时再去，留足晚餐前的返程时间。</p>
+      <div class="booking" id="book-sail" data-day="4" data-lead="5">
+        <strong>建议提前 3–5 天咨询</strong>
+        <select aria-label="五缘湾帆船 · 可选状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
+        <p class="deadline" hidden></p>
+        <p>携程或美团搜索「五缘湾帆船出海」 · 向运营方确认节日营业、单人拼船、保险和停航退款。</p>
+      </div>
+    </dd>
     <dt>午后</dt><dd><b>挑一份传统糕点</b><p>找一家营业的老店，试试本地口味。</p></dd>
-    <dt>晚上</dt><dd><b>一个人的闽南晚餐</b><p>提前确认菜单，备好外带选择。</p></dd>
+    <dt>晚上</dt><dd><b>一个人的闽南晚餐</b><p>提前确认菜单，备好外带选择。</p>
+      <div class="booking" id="book-dinner" data-day="4" data-lead="28">
+        <strong>建议提前 2–4 周联系</strong>
+        <select aria-label="节日晚餐状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
+        <p class="deadline" hidden></p>
+        <p>餐厅官方电话或订座平台 · 先问单人能否点菜、节日营业时间与订金。</p>
+      </div>
+    </dd>
     <dt>备选</dt><dd><p>若餐馆停业，提前买好外带餐食。</p></dd>
   </dl>
 </section>
@@ -182,7 +233,7 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <p class="note">核实风力、骑行路段和还车地点。</p>
   </div>
   <dl>
-    <dt>上午</dt><dd><b>黄厝海边慢走</b><p>看浪、吹风，不赶日出。</p></dd>
+    <dt>上午</dt><dd><b>黄厝海边慢走</b><p>公共沙滩通常无需预约，节日留意临时管制。</p></dd>
     <dt>下午</dt><dd><b>沿海骑一段</b><p>选允许骑行的路段，累了就停下喝茶。</p></dd>
     <dt>备选</dt><dd><p>风大改为在附近室内喝茶。</p></dd>
   </dl>
@@ -192,11 +243,18 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <span class="day">DAY 06</span>
     <h2 id="title-6">集美学村</h2>
     <p class="route">龙舟池 · 嘉庚建筑</p>
-    <p class="note">预留跨岛交通时间。</p>
-    <a class="jump" href="#bookings">查看预约清单 ↓</a>
+    <p class="note">龙舟池和十里长堤通常无需预约，预留跨岛交通时间。</p>
   </div>
   <dl>
     <dt>上午</dt><dd><b>沿龙舟池看建筑</b><p>留意屋顶和廊柱，了解华侨办学的故事。</p></dd>
+    <dt>可选</dt><dd><b>集美鳌园</b><p>沿龙舟池看完建筑后，顺路看石雕长廊。</p>
+      <div class="booking" id="book-aoyuan" data-day="6" data-lead="7">
+        <strong>参考提前 7 天 · 查散客名额</strong>
+        <select aria-label="集美鳌园 · 可选状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
+        <p class="deadline" hidden></p>
+        <p>微信公众号「集美鳌园景区」 → 门票预约 → 散客预约。公共街区和龙舟池可另行游览。</p>
+      </div>
+    </dd>
     <dt>傍晚</dt><dd><b>十里长堤</b><p>有余力再去，避开拥挤时段。</p></dd>
     <dt>备选</dt><dd><p>人多就只走龙舟池一带。</p></dd>
   </dl>
@@ -207,11 +265,25 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <h2 id="title-7">走进雨林</h2>
     <p class="route">园林植物园 · 多肉植物区</p>
     <p class="note">雨林喷雾时段和展区开放待核实。</p>
-    <a class="jump" href="#bookings">查看预约清单 ↓</a>
   </div>
   <dl>
-    <dt>上午</dt><dd><b>雨林世界</b><p>沿木栈道看大型蕨类。</p></dd>
+    <dt>上午</dt><dd><b>园林植物园 · 雨林世界</b><p>沿木栈道看大型蕨类。</p>
+      <div class="booking" id="book-garden" data-day="7" data-lead="6">
+        <strong>建议提前 6 天开始查票 · 节日预售期可能调整</strong>
+        <select aria-label="厦门园林植物园状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
+        <p class="deadline" hidden></p>
+        <p>微信小程序「智游厦门园林植物园」 · 核实入园时段、雨林喷雾及展区开放情况。</p>
+      </div>
+    </dd>
     <dt>下午</dt><dd><b>多肉植物区</b><p>对比不同生境，体力不足可略过。</p></dd>
+    <dt>可选</dt><dd><b>钟鼓索道</b><p>体力和天气允许时再安排，预留候车时间。</p>
+      <div class="booking" id="book-cable" data-day="7" data-lead="10">
+        <strong>建议提前 10 天查票 · 放票时刻以平台为准</strong>
+        <select aria-label="钟鼓索道 · 可选状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
+        <p class="deadline" hidden></p>
+        <p>携程、美团或去哪儿搜索「钟鼓索道」 · 看分时库存，遇大风先查停运通知。</p>
+      </div>
+    </dd>
     <dt>备选</dt><dd><p>下雨时先核实展馆开放，避免湿滑山路。</p></dd>
   </dl>
 </section>
@@ -229,105 +301,11 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <dt>备选</dt><dd><p>车程不明时取消湖边行程，优先前往机场。</p></dd>
   </dl>
 </section>
-<section id="bookings" aria-labelledby="booking-title">
-  <span class="day">BEFORE YOU GO</span>
-  <h2 id="booking-title">预约清单</h2>
-  <p class="route">按办理顺序排列。建议查票日仅作提醒，春节开放和放票以官方当期公告为准。规则参考于 2026 年 12 月。</p>
-  <div class="tools">
-    <label>出发日 <input type="date" id="departure" autocomplete="off"></label>
-    <label><input id="remember" type="checkbox" autocomplete="off">记住这台设备</label>
-    <button type="button" id="reset">清除记录</button>
-  </div>
-  <p class="route">选出发当天（第 0 天），自动倒推提醒日。日期和进度仅在本机使用，刷新默认清空。状态由你手动标记，不会代订或发送通知。</p>
-  <p id="summary" role="status"></p>
-  <ol>
-    <li id="book-stay" data-day="0" data-lead="30">
-      <div><a href="#day-0">出发日</a><b>酒店留房</b></div>
-      <select aria-label="酒店留房状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
-      <p class="deadline" hidden></p>
-      <p><strong>建议提前一个月或尽早联系</strong></p>
-      <p>酒店官方电话或预订平台 · 确认凌晨到店、前一晚留房、取消条款与退房寄存。</p>
-    </li>
-    <li id="book-dinner" data-day="4" data-lead="28">
-      <div><a href="#day-4">第 4 天</a><b>节日晚餐</b></div>
-      <select aria-label="节日晚餐状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
-      <p class="deadline" hidden></p>
-      <p><strong>建议提前 2–4 周联系</strong></p>
-      <p>餐厅官方电话或订座平台 · 先问单人能否点菜、节日营业时间与订金。</p>
-    </li>
-    <li id="book-ferry" data-day="2" data-lead="14">
-      <div><a href="#day-2">第 2 天</a><b>鼓浪屿船票</b></div>
-      <select aria-label="鼓浪屿船票状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
-      <p class="deadline" hidden></p>
-      <p><strong>预售含当天 15 天 · 09:00 开放第 15 天</strong></p>
-      <p>微信小程序「屿见厦门」 · 优先查东渡客运码头 → 三丘田。先买船票，再订岛内门票。</p>
-    </li>
-    <li id="book-cable" data-day="7" data-lead="10">
-      <div><a href="#day-7">第 7 天</a><b>钟鼓索道 · 可选</b></div>
-      <select aria-label="钟鼓索道 · 可选状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
-      <p class="deadline" hidden></p>
-      <p><strong>建议提前 10 天查票 · 放票时刻以平台为准</strong></p>
-      <p>携程、美团或去哪儿搜索「钟鼓索道」 · 看分时库存，遇大风先查停运通知。</p>
-    </li>
-    <li id="book-island" data-day="2" data-lead="7">
-      <div><a href="#day-2">第 2 天</a><b>鼓浪屿岛内门票</b></div>
-      <select aria-label="鼓浪屿岛内门票状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
-      <p class="deadline" hidden></p>
-      <p><strong>建议提前 3–7 天查票</strong></p>
-      <p>微信小程序「鼓浪屿核心景点」 · 日光岩、菽庄花园按需购买，钢琴博物馆在园内。公共街巷无需景点票。</p>
-    </li>
-    <li id="book-temple" data-day="3" data-lead="4">
-      <div><a href="#day-3">第 3 天</a><b>南普陀寺</b></div>
-      <select aria-label="南普陀寺状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
-      <p class="deadline" hidden></p>
-      <p><strong>参考提前 4 天 · 免费分时预约</strong></p>
-      <p>微信小程序「南普陀寺预约服务平台」 · 按预约时段携带本人有效证件原件入寺。</p>
-    </li>
-    <li id="book-sail" data-day="4" data-lead="5">
-      <div><a href="#day-4">第 4 天</a><b>五缘湾帆船 · 可选</b></div>
-      <select aria-label="五缘湾帆船 · 可选状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
-      <p class="deadline" hidden></p>
-      <p><strong>建议提前 3–5 天咨询</strong></p>
-      <p>携程或美团搜索「五缘湾帆船出海」 · 向运营方确认节日营业、单人拼船、保险和停航退款。</p>
-    </li>
-    <li id="book-aoyuan" data-day="6" data-lead="7">
-      <div><a href="#day-6">第 6 天</a><b>集美鳌园 · 可选</b></div>
-      <select aria-label="集美鳌园 · 可选状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
-      <p class="deadline" hidden></p>
-      <p><strong>参考提前 7 天 · 查散客名额</strong></p>
-      <p>微信公众号「集美鳌园景区」 → 门票预约 → 散客预约。公共街区和龙舟池可另行游览。</p>
-    </li>
-    <li id="book-campus" data-day="3" data-lead="3">
-      <div><a href="#day-3">第 3 天</a><b>厦门大学思明校区</b></div>
-      <select aria-label="厦门大学思明校区状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
-      <p class="deadline" hidden></p>
-      <p><strong>提前 3 天 · 00:00 起登记摇号</strong></p>
-      <p>微信小程序「参观厦大」或公众号「厦门大学访客预约系统」 · 尽早实名登记，按系统提示查询结果。未中签可改去沙坡尾。</p>
-    </li>
-    <li id="book-fort" data-day="3" data-lead="3">
-      <div><a href="#day-3">第 3 天</a><b>胡里山炮台 · 可选</b></div>
-      <select aria-label="胡里山炮台 · 可选状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
-      <p class="deadline" hidden></p>
-      <p><strong>建议提前 1–3 天查票</strong></p>
-      <p>微信公众号「厦门胡里山炮台」或携程、美团景区门票 · 核对开放与表演时间。</p>
-    </li>
-    <li id="book-garden" data-day="7" data-lead="6">
-      <div><a href="#day-7">第 7 天</a><b>厦门园林植物园</b></div>
-      <select aria-label="厦门园林植物园状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
-      <p class="deadline" hidden></p>
-      <p><strong>建议提前 6 天开始查票 · 节日预售期可能调整</strong></p>
-      <p>微信小程序「智游厦门园林植物园」 · 核实入园时段、雨林喷雾及展区开放情况。</p>
-    </li>
-  </ol>
-  <h3>通常可以直接去</h3>
-  <p class="route">八市、中山路、鹭江道、白城沙滩、沙坡尾、黄厝海滩、环岛路、龙舟池和十里长堤等公共区域。节日限流、骑行限制和临时交通管制以现场公告为准。</p>
-  <p><a class="jump" href="#all">回到行程开头 ↑</a></p>
-</section>
 </main>
-<footer>岛上手记　·　路线为草案，预约与交通待核实</footer>
+<footer>岛上手记　·　预约规则参考于 2026 年 12 月，实际开放与放票以当期公告为准。</footer>
 <script>
 const nav = document.querySelector('nav')
-const links = [...nav.querySelectorAll('a'), document.querySelector('#shortcut')]
+const links = [...nav.querySelectorAll('a')]
 const sections = links.map(link => document.querySelector(link.hash))
 let current
 function markDay() {
@@ -339,7 +317,6 @@ function markDay() {
   current?.removeAttribute('aria-current')
   current = link
   link.setAttribute('aria-current', 'location')
-  if (!nav.contains(link)) return
   const box = link.getBoundingClientRect()
   const bounds = nav.getBoundingClientRect()
   if (box.left < bounds.left || box.right > bounds.right) {
@@ -353,8 +330,8 @@ markDay()
 
 const departure = document.querySelector('#departure')
 const remember = document.querySelector('#remember')
-const rows = [...document.querySelectorAll('#bookings li')]
-const summary = document.querySelector('#summary')
+const rows = [...document.querySelectorAll('.booking')]
+const storageWarning = document.querySelector('#storage-warning')
 const key = 'xiamen:bookings:v1:' + location.pathname.replace(/index[.]html$/, '')
 const dayMs = 86400000
 const beijing = new Intl.DateTimeFormat('sv-SE', {
@@ -364,13 +341,10 @@ let warning = ''
 function renderBookings(now = new Date()) {
   const today = Date.parse(beijing.format(now))
   const start = departure.valueAsNumber
-  let confirmed = 0, skipped = 0
   for (const row of rows) {
     const status = row.querySelector('select')
     const done = status.selectedIndex >= 2
     status.toggleAttribute('data-done', done)
-    if (status.selectedIndex === 2) confirmed++
-    if (status.selectedIndex === 3) skipped++
     const line = row.querySelector('.deadline')
     line.hidden = !Number.isFinite(start)
     line.textContent = ''
@@ -381,8 +355,7 @@ function renderBookings(now = new Date()) {
     line.textContent = '提醒日 ' + new Date(target).toISOString().slice(0,10) +
       (done ? '' : ' · ' + (status.selectedIndex === 1 ? '请查结果' : when))
   }
-  summary.textContent = '已确认 ' + confirmed + '　待跟进 ' + (rows.length - confirmed - skipped) +
-    '　跳过 ' + skipped + warning
+  storageWarning.textContent = warning
 }
 function updateBookings() {
   warning = ''
@@ -411,7 +384,7 @@ function loadBookings() {
   }
   renderBookings()
 }
-document.querySelector('#bookings').addEventListener('change', updateBookings)
+document.querySelector('main').addEventListener('change', updateBookings)
 document.querySelector('#reset').addEventListener('click', () => {
   if (!confirm('清除本机的出发日期和全部预约进度？')) return
   departure.value = ''
