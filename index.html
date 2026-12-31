@@ -84,6 +84,9 @@ nav a:last-child{position:sticky;right:-24px;background:#fffdf8;padding-inline:1
 #locations button[aria-pressed=true]{color:#a23a22;text-decoration:underline}
 #map .credit,#map .credit a{font-size:12px;color:#526967;padding:0}
 #map .credit{margin-top:12px}
+#airport{margin-top:28px;padding-top:16px;border-top:1px solid #c9dad3;scroll-margin-top:58px}
+#airport svg{display:block;width:100%;max-width:640px;margin:12px 0;background:#e8f3f3;border:1px solid #bdd4cf;border-radius:8px}
+#airport .route{margin:6px 0}
 @media(max-width:740px){
  .map-layout{display:block}
  #viewport{max-height:52svh}
@@ -142,6 +145,7 @@ nav a:last-child{position:sticky;right:-24px;background:#fffdf8;padding-inline:1
   <p id="storage-warning" role="status"></p>
 
     <a class="map-link" href="#map" data-for="0">看酒店位置 ↗</a>
+    <a class="map-link" href="#airport">看机场方位 ↗</a>
   </div>
   <dl>
     <dt>出发前</dt><dd><b>确认酒店留房</b>
@@ -349,6 +353,7 @@ nav a:last-child{position:sticky;right:-24px;background:#fffdf8;padding-inline:1
     <p class="note">先寄存行李，按航班倒推取行李与离店时间。</p>
     <p class="route"><b>核心体验：</b>在沙坡尾沿旧渔港慢走。<br><b>顺路可选：</b>艺术西区、特色午餐、咖啡或伴手礼。</p>
     <a class="map-link" href="#map" data-for="8">看当天地图 ↗</a>
+    <a class="map-link" href="#airport">看机场方位 ↗</a>
   </div>
   <dl>
     <dt>退房后</dt><dd><b>沙坡尾渔港漫游</b><p>先寄存行李，再走避风坞；时间够可逛艺术西区、吃午饭或喝杯咖啡。</p></dd>
@@ -359,7 +364,7 @@ nav a:last-child{position:sticky;right:-24px;background:#fffdf8;padding-inline:1
 </section>
 <section id="map" aria-labelledby="map-title">
   <div class="map-head">
-    <h2 id="map-title">景点与住宿</h2>
+    <h2 id="map-title">景点、住宿与机场</h2>
     <a id="back-day" href="#day-0">返回行程 ↑</a>
   </div>
   <p class="route"><b style="color:#b83b23">★ 汉庭酒店（厦门中山路步行街植物园店）</b> · 中山公园站旁，公园南路 11 号。三家均为候选，尚未预订。</p>
@@ -422,9 +427,34 @@ nav a:last-child{position:sticky;right:-24px;background:#fffdf8;padding-inline:1
       <div id="locations" aria-label="图上地点"></div>
     </div>
   </div>
+  <p><a href="#airport">看机场方位 ↓</a></p>
   <p class="route" id="hotels" hidden>B　汉庭酒店（厦门文灶万象城店）<br>C　全季酒店（厦门中山路镇海路地铁站店）</p>
   <p class="credit">含可选景点。标注线仅指示位置，直线距离不代表实际路程，鼓浪屿需乘船。酒店点位参考携程。<br>
   <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
+  <div id="airport" aria-labelledby="airport-title">
+    <h3 id="airport-title">机场方位</h3>
+    <p class="route"><b>翔安国际机场</b>在厦门岛东北方向的翔安区大嶝岛一带，距中山公园旁的首选酒店约 <b>29 公里（直线）</b>，不是车程。</p>
+    <svg viewBox="0 0 600 340" role="img" aria-labelledby="airport-figure-title airport-figure-desc">
+      <title id="airport-figure-title">厦门机场相对方位示意图</title>
+      <desc id="airport-figure-desc">北方朝上。翔安国际机场在图右上，高崎机场在图左侧的厦门岛北部，首选酒店在厦门岛西南部。三处点按地理坐标近似投影，岛形仅示意。</desc>
+      <path d="M46 273 Q43 253 64 229 L78 199 Q90 175 101 152 L125 117 Q141 107 169 119 L203 134 Q222 154 222 176 L236 208 Q247 234 221 253 L171 271 Q123 312 85 307 Q58 300 46 273Z" fill="#d3e7cf" stroke="#8da98a" stroke-width="2"/>
+      <path d="M455 115 Q446 93 476 84 L504 81 Q529 76 545 94 L556 108 Q566 122 546 135 L511 149 Q482 153 464 134Z" fill="#d3e7cf" stroke="#8da98a" stroke-width="2"/>
+      <text x="158" y="225" fill="#42645e" font-size="23" text-anchor="middle">厦门岛</text>
+      <text x="501" y="109" fill="#42645e" font-size="23" text-anchor="middle">大嶝岛</text>
+      <circle cx="143" cy="128" r="8" fill="#667875" stroke="white" stroke-width="3"/>
+      <path d="M143 118V88" stroke="#667875" stroke-width="2"/>
+      <text x="143" y="58" fill="#415b58" font-size="24" text-anchor="middle">高崎机场</text>
+      <text x="143" y="81" fill="#415b58" font-size="19" text-anchor="middle">旧机场</text>
+      <circle cx="517" cy="127" r="11" fill="#17655e" stroke="white" stroke-width="3"/>
+      <path d="M517 138V164" stroke="#17655e" stroke-width="2"/>
+      <text x="577" y="190" fill="#17655e" font-weight="700" font-size="26" text-anchor="end">翔安国际机场</text>
+      <circle cx="85" cy="290" r="10" fill="#b83b23" stroke="white" stroke-width="3"/>
+      <text x="105" y="316" fill="#9a3824" font-weight="700" font-size="23">首选汉庭 · 中山公园</text>
+      <text x="557" y="42" fill="#31595b" font-size="23">↑ 北</text>
+    </svg>
+    <p class="route">按已公布的转场计划，以翔安机场做接送机准备；出发前以航司最新通知为准，核对实际机场与航站楼，不要沿用旧高崎机场的车程。</p>
+    <p class="credit">示意图不用于导航。<a href="https://content-static.cctvnews.cctv.com/snow-book/index.html?item_id=5005800110294392958">查看转场公告报道</a> · <a href="https://www.openstreetmap.org/?mlat=24.5446&amp;mlon=118.3586#map=14/24.5446/118.3586">在地图上查看翔安机场</a></p>
+  </div>
 </section>
 </main>
 <footer>岛上手记　·　预约规则参考于 2026 年 12 月，实际开放与放票以当期公告为准。</footer>

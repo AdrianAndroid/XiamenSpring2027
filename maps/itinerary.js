@@ -77,7 +77,7 @@
     showMap(nearby)
   }
 
-  document.querySelectorAll('.map-link').forEach(link => {
+  document.querySelectorAll('.map-link[data-for]').forEach(link => {
     link.onclick = () => itinerary(link.dataset.for, !['4','5','6'].includes(link.dataset.for))
   })
   document.querySelector('nav a[href="#map"]').onclick = () => itinerary('0')
