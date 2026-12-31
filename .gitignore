@@ -1,0 +1,19 @@
+# Private trip records and local settings
+/private/
+/.myflicker/
+.env
+.env.*
+!.env.example
+*.local.json
+*.pem
+*.key
+/orders/
+/credentials/
+/tickets/
+/qrcodes/
+/identity/
+.DS_Store
+*.swp
+*~
+node_modules/
+dist/
