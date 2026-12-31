@@ -8,7 +8,7 @@
 body{margin:0;background:#fffdf8;color:#173e42;font:16px/1.65 system-ui,"PingFang SC",sans-serif}
 header,main,nav,footer{max-width:940px;margin:auto;padding-inline:24px}
 header{display:flex;align-items:center;justify-content:space-between;background:#d7eee9;max-width:none;padding-inline:max(24px,calc(50% - 446px));overflow:hidden}
-svg{width:46%;max-width:348px;align-self:end}
+header svg{width:46%;max-width:348px;align-self:end}
 small,.day{font:600 12px/1.4 system-ui;letter-spacing:2px;color:#306764}
 h1,h2{font-family:"Songti SC",serif;line-height:1.25;margin:6px 0}
 h1{font-size:clamp(28px,5vw,44px);letter-spacing:3px}
@@ -33,7 +33,7 @@ footer{font-size:13px;color:#53706c;padding-block:22px}
  header,nav,main,footer{padding-inline:18px}
  header{min-height:116px;position:relative}
  header div{z-index:1}
- svg{position:absolute;right:-12px;width:55%}
+ header svg{position:absolute;right:-12px;width:55%}
  section{display:block;padding-block:26px}
  h2{font-size:25px}
  .note{margin:8px 0 16px}
@@ -41,7 +41,7 @@ footer{font-size:13px;color:#53706c;padding-block:22px}
  dl{grid-template-columns:3.2em 1fr;row-gap:14px}
 }
 
-section:last-child{min-height:calc(100svh - 130px)}
+#day-8{min-height:calc(100svh - 130px)}
 .tools{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:12px 0}
 .tools label{display:flex;align-items:center;gap:6px;font-size:15px}
 input,select,button{font:inherit;color:inherit;accent-color:#18615d}
@@ -55,6 +55,44 @@ button,select{cursor:pointer}
 .booking select{font-size:16px}
 select[data-done]{color:#126058;background:#e1f1ea}
 @media(max-width:680px){#day-0 dl{margin-top:20px}}
+nav{gap:17px}
+nav a:last-child{position:sticky;right:-24px;background:#fffdf8;padding-inline:12px;box-shadow:-6px 0 6px #fffdf8}
+.map-link,#map a{display:inline-block;padding:8px 0;color:#17655e;text-decoration:underline;text-underline-offset:4px}
+#map{display:block;min-height:100svh;padding-top:18px}
+.map-head,.map-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.map-head{justify-content:space-between}
+.map-actions{margin:10px 0}
+.map-actions button{min-width:44px}
+.map-actions button[aria-pressed=true]{background:#185e5a;color:white}
+.map-actions label{margin-left:auto;font-size:14px}
+.map-layout{display:grid;grid-template-columns:minmax(0,1fr) 236px;gap:18px}
+#viewport{overflow:auto;max-height: min(630px,68vh);border:1px solid #bdd4cf;border-radius:8px;background:#eff3ee}
+.atlas{width:100%;display:block;background-size:100% 100%}
+.atlas[hidden],.atlas .off{display:none}
+#map1{background-image:url("./maps/island.svg")}
+#map2{background-image:url("./maps/nearby.svg")}
+.label,.hotel{font-weight:680;font-size:17px}
+.label,.region{stroke:#fffdf7;stroke-width:4px;paint-order:stroke;stroke-linejoin:round}
+.region{font-size:21px;fill:#779797;letter-spacing:5px;stroke-width:2px}
+.pin{cursor:pointer}
+.pin.dim{opacity:.13;pointer-events:none}
+.pin:hover .label,.pin:focus .label,.pin.selected .label{fill:#af351d}
+.pin.selected circle{stroke:#b52f14;stroke-width:4px}
+#place{padding:10px;background:#e6f1eb;border-left:3px solid #26796f;font-size:15px;min-height:66px}
+#locations{display:flex;flex-wrap:wrap;align-content:start;gap:0 10px;max-height:400px;overflow:auto;margin-top:6px}
+#locations button{padding:4px 0;border:0;font-size:14px;text-align:left;color:#235c55}
+#locations button[aria-pressed=true]{color:#a23a22;text-decoration:underline}
+#map .credit,#map .credit a{font-size:12px;color:#526967;padding:0}
+#map .credit{margin-top:12px}
+@media(max-width:740px){
+ .map-layout{display:block}
+ #viewport{max-height:52svh}
+ .map-actions{gap:5px}
+ .map-actions button,.map-actions select{font-size:14px;padding-inline:6px}
+ #locations{max-height:135px}
+ #place{margin-top:8px;min-height:0}
+}
+@media(max-width:680px){nav a:last-child{right:-18px}}
 </style>
 <body id="all">
 <header>
@@ -85,6 +123,7 @@ select[data-done]{color:#126058;background:#e1f1ea}
   <a href="#day-6">6 · 集美</a>
   <a href="#day-7">7 · 植物园</a>
   <a href="#day-8">8 · 返程</a>
+  <a href="#map">地图</a>
 </nav>
 </div>
 <main>
@@ -102,6 +141,7 @@ select[data-done]{color:#126058;background:#e1f1ea}
   <p class="route">可选填出发日期，按北京时间倒推各项提醒日。进度手动标记，仅在本机使用，默认刷新后清空。</p>
   <p id="storage-warning" role="status"></p>
 
+    <a class="map-link" href="#map" data-for="0">看酒店位置 ↗</a>
   </div>
   <dl>
     <dt>出发前</dt><dd><b>确认酒店留房</b>
@@ -123,12 +163,14 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <h2 id="title-1">老城初见</h2>
     <p class="route">八市 · 老街 · 鹭江道</p>
     <p class="note">如凌晨抵达，请提前确认酒店保留房间。</p>
+    <p class="route"><b>核心体验：</b>沿八市和骑楼边走边吃。<br><b>顺路可选：</b>开元路、中山路、鹭江道日落。</p>
+    <a class="map-link" href="#map" data-for="1">看当天地图 ↗</a>
   </div>
   <dl>
     <dt>抵达后</dt><dd><b>入住补觉</b><p>睡醒再出门，今天不上岛。</p></dd>
     <dt>午后</dt><dd><b>从八市走向老街</b><p>八市和中山路通常无需预约。选两样小吃，边走边看鱼市与骑楼。</p></dd>
     <dt>傍晚</dt><dd><b>鹭江道看海</b><p>隔着海峡看看明天要去的小岛。</p></dd>
-    <dt>备选</dt><dd><p>睡得晚就只逛八市。</p></dd>
+    <dt>备选</dt><dd><p>雨天沿有遮檐的骑楼走，或只逛八市，早点回酒店休息。</p></dd>
   </dl>
 </section>
 <section id="day-2" aria-labelledby="title-2">
@@ -137,6 +179,8 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <h2 id="title-2">鼓浪屿的一天</h2>
     <p class="route">老别墅 · 菽庄花园 · 海岸</p>
     <p class="note">上岛前先核实船票、出发码头和返程安排。</p>
+    <p class="route"><b>核心体验：</b>乘船上岛，慢走老别墅街巷。<br><b>顺路可选：</b>日光岩、菽庄花园与钢琴博物馆、港仔后沙滩。</p>
+    <a class="map-link" href="#map" data-for="2">看当天地图 ↗</a>
   </div>
   <dl>
     <dt>上午</dt><dd><b>坐船去鼓浪屿</b><p>从到达码头开始，沿老别墅的街巷慢走。</p>
@@ -167,6 +211,8 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <h2 id="title-3">山海与校园</h2>
     <p class="route">南普陀 · 厦大 · 沙坡尾</p>
     <p class="note">寺院与校园的开放及预约情况分别核实。</p>
+    <p class="route"><b>核心体验：</b>走访南普陀与厦大，没约到就沿白城和炮台走。<br><b>顺路可选：</b>白城沙滩、胡里山炮台、演武大桥。</p>
+    <a class="map-link" href="#map" data-for="3">看当天地图 ↗</a>
   </div>
   <dl>
     <dt>上午</dt><dd><b>南普陀慢行</b><p>控制步行强度，留出午餐时间。</p>
@@ -194,26 +240,28 @@ select[data-done]{color:#126058;background:#e1f1ea}
       </div>
     </dd>
     <dt>傍晚</dt><dd><b>演武大桥观景</b><p>天气合适再去海边。</p></dd>
-    <dt>备选</dt><dd><p>两处均无法预约时，从沙坡尾开始。</p></dd>
+    <dt>备选</dt><dd><p>两处均无法预约时，从沙坡尾开始；遇雨可改看附近室内展览，先核对开放。</p></dd>
   </dl>
 </section>
 <section id="day-4" aria-labelledby="title-4">
   <div>
     <span class="day">DAY 04</span>
-    <h2 id="title-4">闽南风味</h2>
-    <p class="route">传统糕点 · 特色晚餐</p>
+    <h2 id="title-4">五缘湾出海与闽南晚餐</h2>
+    <p class="route">五缘湾 · 特色晚餐</p>
     <p class="note">先确认适合一人的晚餐与营业时间。</p>
+    <p class="route"><b>核心体验：</b>海况允许就去五缘湾出海，晚上按原计划用餐。<br><b>顺路可选：</b>五缘湾湿地公园、帆船港附近咖啡。</p>
+    <a class="map-link" href="#map" data-for="4">看当天地图 ↗</a>
   </div>
   <dl>
-    <dt>可选</dt><dd><b>五缘湾帆船出海</b><p>天气和船班合适时再去，留足晚餐前的返程时间。</p>
+    <dt>白天</dt><dd><b>五缘湾帆船出海</b><p>天气和船班合适时再去，留足晚餐前的返程时间。</p>
       <div class="booking" id="book-sail" data-day="4" data-lead="5">
         <strong>建议提前 3–5 天咨询</strong>
-        <select aria-label="五缘湾帆船 · 可选状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
+        <select aria-label="五缘湾帆船状态" autocomplete="off"><option>待办</option><option>已申请</option><option>已确认</option><option>跳过</option></select>
         <p class="deadline" hidden></p>
         <p>携程或美团搜索「五缘湾帆船出海」 · 向运营方确认节日营业、单人拼船、保险和停航退款。</p>
       </div>
     </dd>
-    <dt>午后</dt><dd><b>挑一份传统糕点</b><p>找一家营业的老店，试试本地口味。</p></dd>
+    <dt>顺路</dt><dd><b>湿地公园或海景咖啡</b><p>按船班与体力二选一，吃饭前回到住宿区。</p></dd>
     <dt>晚上</dt><dd><b>一个人的闽南晚餐</b><p>提前确认菜单，备好外带选择。</p>
       <div class="booking" id="book-dinner" data-day="4" data-lead="28">
         <strong>建议提前 2–4 周联系</strong>
@@ -222,7 +270,7 @@ select[data-done]{color:#126058;background:#e1f1ea}
         <p>餐厅官方电话或订座平台 · 先问单人能否点菜、节日营业时间与订金。</p>
       </div>
     </dd>
-    <dt>备选</dt><dd><p>若餐馆停业，提前买好外带餐食。</p></dd>
+    <dt>备选</dt><dd><p>大风停航就不出海，可改去厦门市博物馆（先核对开放），晚餐仍按原安排；若餐馆停业，提前买好外带餐食。</p></dd>
   </dl>
 </section>
 <section id="day-5" aria-labelledby="title-5">
@@ -231,11 +279,13 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <h2 id="title-5">环岛路追海</h2>
     <p class="route">黄厝 · 海岸骑行</p>
     <p class="note">核实风力、骑行路段和还车地点。</p>
+    <p class="route"><b>核心体验：</b>沿环岛路选一段海岸骑行。<br><b>顺路可选：</b>黄厝海滩、音乐广场、椰风寨。</p>
+    <a class="map-link" href="#map" data-for="5">看当天地图 ↗</a>
   </div>
   <dl>
     <dt>上午</dt><dd><b>黄厝海边慢走</b><p>公共沙滩通常无需预约，节日留意临时管制。</p></dd>
-    <dt>下午</dt><dd><b>沿海骑一段</b><p>选允许骑行的路段，累了就停下喝茶。</p></dd>
-    <dt>备选</dt><dd><p>风大改为在附近室内喝茶。</p></dd>
+    <dt>下午</dt><dd><b>沿海骑一段</b><p>曾厝垵 → 音乐广场 → 黄厝 → 椰风寨，可视风向反走；体力够再去会展中心。仅在允许的路段骑行。</p></dd>
+    <dt>备选</dt><dd><p>风大或下雨就不骑，改为海边室内喝茶或看展（先确认营业）。帆船、骑行和集美的白天安排如需互换，先确认预约与交通，晚餐不动。</p></dd>
   </dl>
 </section>
 <section id="day-6" aria-labelledby="title-6">
@@ -244,6 +294,8 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <h2 id="title-6">集美学村</h2>
     <p class="route">龙舟池 · 嘉庚建筑</p>
     <p class="note">龙舟池和十里长堤通常无需预约，预留跨岛交通时间。</p>
+    <p class="route"><b>核心体验：</b>走进集美学村看嘉庚建筑，晴朗时到十里长堤等日落。<br><b>顺路可选：</b>龙舟池、嘉庚公园与鳌园。</p>
+    <a class="map-link" href="#map" data-for="6">看当天地图 ↗</a>
   </div>
   <dl>
     <dt>上午</dt><dd><b>沿龙舟池看建筑</b><p>留意屋顶和廊柱，了解华侨办学的故事。</p></dd>
@@ -255,8 +307,8 @@ select[data-done]{color:#126058;background:#e1f1ea}
         <p>微信公众号「集美鳌园景区」 → 门票预约 → 散客预约。公共街区和龙舟池可另行游览。</p>
       </div>
     </dd>
-    <dt>傍晚</dt><dd><b>十里长堤</b><p>有余力再去，避开拥挤时段。</p></dd>
-    <dt>备选</dt><dd><p>人多就只走龙舟池一带。</p></dd>
+    <dt>傍晚</dt><dd><b>十里长堤</b><p>能见度好再去看日落，避开拥挤时段。</p></dd>
+    <dt>备选</dt><dd><p>阴天不必等日落，改走集美老街；下雨可查嘉庚纪念馆开放情况。</p></dd>
   </dl>
 </section>
 <section id="day-7" aria-labelledby="title-7">
@@ -265,6 +317,8 @@ select[data-done]{color:#126058;background:#e1f1ea}
     <h2 id="title-7">走进雨林</h2>
     <p class="route">园林植物园 · 多肉植物区</p>
     <p class="note">雨林喷雾时段和展区开放待核实。</p>
+    <p class="route"><b>核心体验：</b>逛植物园雨林世界，体验南方冬日的绿意。<br><b>顺路可选：</b>多肉植物区、南洋杉草坪、钟鼓索道。</p>
+    <a class="map-link" href="#map" data-for="7">看当天地图 ↗</a>
   </div>
   <dl>
     <dt>上午</dt><dd><b>园林植物园 · 雨林世界</b><p>沿木栈道看大型蕨类。</p>
@@ -275,7 +329,7 @@ select[data-done]{color:#126058;background:#e1f1ea}
         <p>微信小程序「智游厦门园林植物园」 · 核实入园时段、雨林喷雾及展区开放情况。</p>
       </div>
     </dd>
-    <dt>下午</dt><dd><b>多肉植物区</b><p>对比不同生境，体力不足可略过。</p></dd>
+    <dt>下午</dt><dd><b>多肉植物区</b><p>对比不同生境；体力够再到南洋杉草坪。</p></dd>
     <dt>可选</dt><dd><b>钟鼓索道</b><p>体力和天气允许时再安排，预留候车时间。</p>
       <div class="booking" id="book-cable" data-day="7" data-lead="10">
         <strong>建议提前 10 天查票 · 放票时刻以平台为准</strong>
@@ -284,22 +338,93 @@ select[data-done]{color:#126058;background:#e1f1ea}
         <p>携程、美团或去哪儿搜索「钟鼓索道」 · 看分时库存，遇大风先查停运通知。</p>
       </div>
     </dd>
-    <dt>备选</dt><dd><p>下雨时先核实展馆开放，避免湿滑山路。</p></dd>
+    <dt>备选</dt><dd><p>下雨改选室内展馆，先核实开放，避免湿滑山路；遇大风不等索道。</p></dd>
   </dl>
 </section>
 <section id="day-8" aria-labelledby="title-8">
   <div>
     <span class="day">DAY 08</span>
     <h2 id="title-8">再见，厦门</h2>
-    <p class="route">湖边散步 · 返程</p>
+    <p class="route">沙坡尾避风坞 · 艺术西区 · 返程</p>
     <p class="note">先寄存行李，按航班倒推取行李与离店时间。</p>
+    <p class="route"><b>核心体验：</b>在沙坡尾沿旧渔港慢走。<br><b>顺路可选：</b>艺术西区、特色午餐、咖啡或伴手礼。</p>
+    <a class="map-link" href="#map" data-for="8">看当天地图 ↗</a>
   </div>
   <dl>
-    <dt>午间</dt><dd><b>告别午餐</b><p>时间够再去筼筜湖，绕路就留在酒店附近。</p></dd>
+    <dt>退房后</dt><dd><b>沙坡尾渔港漫游</b><p>先寄存行李，再走避风坞；时间够可逛艺术西区、吃午饭或喝杯咖啡。</p></dd>
     <dt>傍晚</dt><dd><b>取行李去机场</b><p>预留路况变化和安检时间。</p></dd>
     <dt>晚上</dt><dd><b>踏上归途</b><p>提前确认落地后回家的交通。</p></dd>
-    <dt>备选</dt><dd><p>车程不明时取消湖边行程，优先前往机场。</p></dd>
+    <dt>备选</dt><dd><p>下雨就在酒店附近选室内午餐；沙坡尾若离取行李路线太远，或车程不明，直接取消游览，优先去机场。</p></dd>
   </dl>
+</section>
+<section id="map" aria-labelledby="map-title">
+  <div class="map-head">
+    <h2 id="map-title">景点与住宿</h2>
+    <a id="back-day" href="#day-0">返回行程 ↑</a>
+  </div>
+  <p class="route"><b style="color:#b83b23">★ 汉庭酒店（厦门中山路步行街植物园店）</b> · 中山公园站旁，公园南路 11 号。三家均为候选，尚未预订。</p>
+  <div class="map-actions">
+    <select id="filter-day" aria-label="筛选地图天次"><option value="0">全部天次</option><option value="1">1 · 老城</option><option value="2">2 · 鼓浪屿</option><option value="3">3 · 厦大</option><option value="4">4 · 五缘湾</option><option value="5">5 · 环岛路</option><option value="6">6 · 集美</option><option value="7">7 · 植物园</option><option value="8">8 · 沙坡尾</option></select>
+    <button id="wide" aria-pressed="true">全岛与集美</button>
+    <button id="near" aria-pressed="false">酒店周边</button>
+    <label><input type="checkbox" id="alternatives">备选酒店</label>
+  </div>
+  <div class="map-layout">
+    <div id="viewport" tabindex="0" aria-label="景点地图，放大后可滚动平移">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 603 677" id="map1" class="atlas" aria-label="全岛与集美"><text x="280" y="370" class="region">厦 门 岛</text><text x="56" y="68" class="region">集 美</text>
+        <g class="pin" data-day="6" aria-label="第 6 天 · 集美学村　距首选约 12.0 公里（直线）" tabindex="0" role="button" transform="translate(221.6 114.3)"><title>第 6 天 · 集美学村　距首选约 12.0 公里（直线）</title><path d="M0 0 L-25 -30" stroke="#905175" stroke-width="1.5"/><circle r="6.5" fill="#905175" stroke="white" stroke-width="2.3"/><text x="-30" y="-24" text-anchor="end" class="label" fill="#905175">集美学村</text></g>
+        <g class="pin" data-day="6" aria-label="第 6 天 · 龙舟池　距首选约 12.0 公里（直线）" tabindex="0" role="button" transform="translate(248.5 117.2)"><title>第 6 天 · 龙舟池　距首选约 12.0 公里（直线）</title><path d="M0 0 L14 -39" stroke="#905175" stroke-width="1.5"/><circle r="6.5" fill="#905175" stroke="white" stroke-width="2.3"/><text x="19" y="-33" text-anchor="start" class="label" fill="#905175">龙舟池</text></g>
+        <g class="pin" data-day="6" aria-label="第 6 天 · 鳌园 · 嘉庚公园　距首选约 11.9 公里（直线）" tabindex="0" role="button" transform="translate(265.7 122.0)"><title>第 6 天 · 鳌园 · 嘉庚公园　距首选约 11.9 公里（直线）</title><path d="M0 0 L45 -7" stroke="#905175" stroke-width="1.5"/><circle r="6.5" fill="#905175" stroke="white" stroke-width="2.3"/><text x="50" y="-1" text-anchor="start" class="label" fill="#905175">鳌园 · 嘉庚公园</text></g>
+        <g class="pin" data-day="6" aria-label="第 6 天 · 十里长堤　距首选约 11.5 公里（直线）" tabindex="0" role="button" transform="translate(212.6 130.1)"><title>第 6 天 · 十里长堤　距首选约 11.5 公里（直线）</title><path d="M0 0 L-34 23" stroke="#905175" stroke-width="1.5"/><circle r="6.5" fill="#905175" stroke="white" stroke-width="2.3"/><text x="-39" y="29" text-anchor="end" class="label" fill="#905175">十里长堤</text></g>
+        <g class="pin" data-day="4" aria-label="第 4 天 · 五缘湾帆船港　距首选约 11.8 公里（直线）" tabindex="0" role="button" transform="translate(476.0 247.3)"><title>第 4 天 · 五缘湾帆船港　距首选约 11.8 公里（直线）</title><path d="M0 0 L-46 -28" stroke="#785389" stroke-width="1.5"/><circle r="6.5" fill="#785389" stroke="white" stroke-width="2.3"/><text x="-51" y="-22" text-anchor="end" class="label" fill="#785389">五缘湾帆船港</text></g>
+        <g class="pin" data-day="4" aria-label="第 4 天 · 五缘湾湿地公园　距首选约 10.5 公里（直线）" tabindex="0" role="button" transform="translate(455.5 282.6)"><title>第 4 天 · 五缘湾湿地公园　距首选约 10.5 公里（直线）</title><path d="M0 0 L-42 20" stroke="#785389" stroke-width="1.5"/><circle r="6.5" fill="#785389" stroke="white" stroke-width="2.3"/><text x="-47" y="26" text-anchor="end" class="label" fill="#785389">五缘湾湿地公园</text></g>
+        <g class="pin" data-day="2" aria-label="第 2 天 · 东渡客运码头　距首选约 3.4 公里（直线）" tabindex="0" role="button" transform="translate(173.2 371.6)"><title>第 2 天 · 东渡客运码头　距首选约 3.4 公里（直线）</title><path d="M0 0 L-33 -29" stroke="#14698c" stroke-width="1.5"/><circle r="6.5" fill="#14698c" stroke="white" stroke-width="2.3"/><text x="-38" y="-23" text-anchor="end" class="label" fill="#14698c">东渡客运码头</text></g>
+        <g class="pin" data-day="8" aria-label="第 8 天 · 沙坡尾　距首选约 2.0 公里（直线）" tabindex="0" role="button" transform="translate(207.5 532.0)"><title>第 8 天 · 沙坡尾　距首选约 2.0 公里（直线）</title><path d="M0 0 L-4 37" stroke="#325a96" stroke-width="1.5"/><circle r="6.5" fill="#325a96" stroke="white" stroke-width="2.3"/><text x="-9" y="43" text-anchor="end" class="label" fill="#325a96">沙坡尾</text></g>
+        <g class="pin" data-day="1" aria-label="第 1 天 · 老城 · 八市　距首选约 1.4 公里（直线）" tabindex="0" role="button" transform="translate(171.4 456.2)"><title>第 1 天 · 老城 · 八市　距首选约 1.4 公里（直线）</title><path d="M0 0 L-32 -9" stroke="#a05926" stroke-width="1.5"/><circle r="6.5" fill="#a05926" stroke="white" stroke-width="2.3"/><text x="-37" y="-3" text-anchor="end" class="label" fill="#a05926">老城 · 八市</text></g>
+        <g class="pin" data-day="2" aria-label="第 2 天 · 鼓浪屿　距首选约 2.7 公里（直线）" tabindex="0" role="button" transform="translate(149.7 508.6)"><title>第 2 天 · 鼓浪屿　距首选约 2.7 公里（直线）</title><path d="M0 0 L-37 28" stroke="#14698c" stroke-width="1.5"/><circle r="6.5" fill="#14698c" stroke="white" stroke-width="2.3"/><text x="-42" y="34" text-anchor="end" class="label" fill="#14698c">鼓浪屿</text></g>
+        <g class="pin" data-day="3" aria-label="第 3 天 · 厦大 · 南普陀　距首选约 2.3 公里（直线）" tabindex="0" role="button" transform="translate(239.4 523.5)"><title>第 3 天 · 厦大 · 南普陀　距首选约 2.3 公里（直线）</title><path d="M0 0 L-17 47" stroke="#336d4e" stroke-width="1.5"/><circle r="6.5" fill="#336d4e" stroke="white" stroke-width="2.3"/><text x="-22" y="53" text-anchor="end" class="label" fill="#336d4e">厦大 · 南普陀</text></g>
+        <g class="pin" data-day="7" aria-label="第 7 天 · 园林植物园　距首选约 1.6 公里（直线）" tabindex="0" role="button" transform="translate(251.1 484.9)"><title>第 7 天 · 园林植物园　距首选约 1.6 公里（直线）</title><path d="M0 0 L39 16" stroke="#437338" stroke-width="1.5"/><circle r="6.5" fill="#437338" stroke="white" stroke-width="2.3"/><text x="44" y="22" text-anchor="start" class="label" fill="#437338">园林植物园</text></g>
+        <g class="pin" data-day="5" aria-label="第 5 天 · 曾厝垵　距首选约 4.9 公里（直线）" tabindex="0" role="button" transform="translate(312.4 560.2)"><title>第 5 天 · 曾厝垵　距首选约 4.9 公里（直线）</title><path d="M0 0 L-12 44" stroke="#147d7a" stroke-width="1.5"/><circle r="6.5" fill="#147d7a" stroke="white" stroke-width="2.3"/><text x="-17" y="50" text-anchor="end" class="label" fill="#147d7a">曾厝垵</text></g>
+        <g class="pin" data-day="5" aria-label="第 5 天 · 音乐广场　距首选约 5.8 公里（直线）" tabindex="0" role="button" transform="translate(350.4 558.8)"><title>第 5 天 · 音乐广场　距首选约 5.8 公里（直线）</title><path d="M0 0 L12 57" stroke="#147d7a" stroke-width="1.5"/><circle r="6.5" fill="#147d7a" stroke="white" stroke-width="2.3"/><text x="17" y="63" text-anchor="start" class="label" fill="#147d7a">音乐广场</text></g>
+        <g class="pin" data-day="5" aria-label="第 5 天 · 黄厝海滩　距首选约 7.4 公里（直线）" tabindex="0" role="button" transform="translate(421.1 509.2)"><title>第 5 天 · 黄厝海滩　距首选约 7.4 公里（直线）</title><path d="M0 0 L18 43" stroke="#147d7a" stroke-width="1.5"/><circle r="6.5" fill="#147d7a" stroke="white" stroke-width="2.3"/><text x="23" y="49" text-anchor="start" class="label" fill="#147d7a">黄厝海滩</text></g>
+        <g class="pin" data-day="5" aria-label="第 5 天 · 椰风寨　距首选约 8.1 公里（直线）" tabindex="0" role="button" transform="translate(445.7 489.7)"><title>第 5 天 · 椰风寨　距首选约 8.1 公里（直线）</title><path d="M0 0 L38 25" stroke="#147d7a" stroke-width="1.5"/><circle r="6.5" fill="#147d7a" stroke="white" stroke-width="2.3"/><text x="43" y="31" text-anchor="start" class="label" fill="#147d7a">椰风寨</text></g>
+        <g class="pin" data-day="5" aria-label="第 5 天 · 会展中心　距首选约 9.5 公里（直线）" tabindex="0" role="button" transform="translate(486.4 439.0)"><title>第 5 天 · 会展中心　距首选约 9.5 公里（直线）</title><path d="M0 0 L12 -24" stroke="#147d7a" stroke-width="1.5"/><circle r="6.5" fill="#147d7a" stroke="white" stroke-width="2.3"/><text x="17" y="-18" text-anchor="start" class="label" fill="#147d7a">会展中心</text></g>
+        <g class="pin" data-day="0" aria-label="首选汉庭 · 中山公园　公园南路 11 号" tabindex="0" role="button" transform="translate(212.1 462.2)"><title>首选汉庭 · 中山公园　公园南路 11 号</title><path d="M0 0 L15 -25" stroke="#ba4327" stroke-width="1.5"/><circle r="23" fill="#cb4129" opacity=".14"/><circle r="15" fill="#c83c24" stroke="white" stroke-width="2.5"/><text text-anchor="middle" y="6" font-size="19" fill="white">★</text><rect x="8" y="-44" width="160" height="37" rx="7" fill="#b83b23"/><text x="20" y="-19" text-anchor="start" class="hotel" fill="white">汉庭 · 中山公园</text></g><g transform="translate(20 26)"><path d="M0 -6V0H57.70750988142292V-6" fill="none" stroke="#214c53" stroke-width="2"/><text x="65.70750988142292" y="4" font-size="14">2 km</text></g><text x="563" y="30" font-size="17">↑ 北</text></svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 677" id="map2" class="atlas" aria-label="酒店周边" hidden=""><text x="40" y="481" class="region">鼓浪屿</text>
+        <g class="pin" data-day="2" aria-label="第 2 天 · 东渡客运码头　距首选约 3.4 公里（直线）" tabindex="0" role="button" transform="translate(238.0 61.7)"><title>第 2 天 · 东渡客运码头　距首选约 3.4 公里（直线）</title><path d="M0 0 L-30 28" stroke="#14698c" stroke-width="1.5"/><circle r="6.5" fill="#14698c" stroke="white" stroke-width="2.3"/><text x="-35" y="34" text-anchor="end" class="label" fill="#14698c">东渡客运码头</text></g>
+        <g class="pin alt" data-day="0" aria-label="备选酒店 · B 汉庭 · 文灶　距首选约 2.1 公里（直线）" tabindex="0" role="button" transform="translate(540.8 253.5)"><title>备选酒店 · B 汉庭 · 文灶　距首选约 2.1 公里（直线）</title><path d="M0 0 L18 -40" stroke="#595870" stroke-width="1.5"/><circle r="6.5" fill="#595870" stroke="white" stroke-width="2.3"/><text x="23" y="-34" text-anchor="start" class="label" fill="#595870">B 汉庭 · 文灶</text></g>
+        <g class="pin alt" data-day="0" aria-label="备选酒店 · C 全季 · 镇海路　距首选约 0.9 公里（直线）" tabindex="0" role="button" transform="translate(326.2 443.5)"><title>备选酒店 · C 全季 · 镇海路　距首选约 0.9 公里（直线）</title><path d="M0 0 L-7 42" stroke="#595870" stroke-width="1.5"/><circle r="6.5" fill="#595870" stroke="white" stroke-width="2.3"/><text x="-12" y="48" text-anchor="end" class="label" fill="#595870">C 全季 · 镇海路</text></g>
+        <g class="pin" data-day="1" aria-label="第 1 天 · 八市　距首选约 1.4 公里（直线）" tabindex="0" role="button" transform="translate(232.4 345.1)"><title>第 1 天 · 八市　距首选约 1.4 公里（直线）</title><path d="M0 0 L-50 -40" stroke="#a05926" stroke-width="1.5"/><circle r="6.5" fill="#a05926" stroke="white" stroke-width="2.3"/><text x="-55" y="-34" text-anchor="end" class="label" fill="#a05926">八市</text></g>
+        <g class="pin" data-day="1" aria-label="第 1 天 · 中山路　距首选约 1.0 公里（直线）" tabindex="0" role="button" transform="translate(282.2 400.6)"><title>第 1 天 · 中山路　距首选约 1.0 公里（直线）</title><path d="M0 0 L-5 -36" stroke="#a05926" stroke-width="1.5"/><circle r="6.5" fill="#a05926" stroke="white" stroke-width="2.3"/><text x="-10" y="-30" text-anchor="end" class="label" fill="#a05926">中山路</text></g>
+        <g class="pin" data-day="1" aria-label="第 1 天 · 鹭江道　距首选约 1.6 公里（直线）" tabindex="0" role="button" transform="translate(219.5 401.7)"><title>第 1 天 · 鹭江道　距首选约 1.6 公里（直线）</title><path d="M0 0 L-60 -27" stroke="#a05926" stroke-width="1.5"/><circle r="6.5" fill="#a05926" stroke="white" stroke-width="2.3"/><text x="-65" y="-21" text-anchor="end" class="label" fill="#a05926">鹭江道</text></g>
+        <g class="pin" data-day="2" aria-label="第 2 天 · 三丘田码头　距首选约 2.0 公里（直线）" tabindex="0" role="button" transform="translate(183.3 432.5)"><title>第 2 天 · 三丘田码头　距首选约 2.0 公里（直线）</title><path d="M0 0 L-43 -12" stroke="#14698c" stroke-width="1.5"/><circle r="6.5" fill="#14698c" stroke="white" stroke-width="2.3"/><text x="-48" y="-6" text-anchor="end" class="label" fill="#14698c">三丘田码头</text></g>
+        <g class="pin" data-day="2" aria-label="第 2 天 · 日光岩　距首选约 2.7 公里（直线）" tabindex="0" role="button" transform="translate(159.7 518.0)"><title>第 2 天 · 日光岩　距首选约 2.7 公里（直线）</title><path d="M0 0 L-29 11" stroke="#14698c" stroke-width="1.5"/><circle r="6.5" fill="#14698c" stroke="white" stroke-width="2.3"/><text x="-34" y="17" text-anchor="end" class="label" fill="#14698c">日光岩</text></g>
+        <g class="pin" data-day="2" aria-label="第 2 天 · 港仔后沙滩　距首选约 2.9 公里（直线）" tabindex="0" role="button" transform="translate(156.8 550.2)"><title>第 2 天 · 港仔后沙滩　距首选约 2.9 公里（直线）</title><path d="M0 0 L-11 48" stroke="#14698c" stroke-width="1.5"/><circle r="6.5" fill="#14698c" stroke="white" stroke-width="2.3"/><text x="-16" y="54" text-anchor="end" class="label" fill="#14698c">港仔后沙滩</text></g>
+        <g class="pin" data-day="2" aria-label="第 2 天 · 菽庄花园 · 钢琴博物馆　距首选约 2.7 公里（直线）" tabindex="0" role="button" transform="translate(181.4 552.7)"><title>第 2 天 · 菽庄花园 · 钢琴博物馆　距首选约 2.7 公里（直线）</title><path d="M0 0 L12 98" stroke="#14698c" stroke-width="1.5"/><circle r="6.5" fill="#14698c" stroke="white" stroke-width="2.3"/><text x="17" y="104" text-anchor="start" class="label" fill="#14698c">菽庄花园 · 钢琴博物馆</text></g>
+        <g class="pin" data-also-day="3" data-day="8" aria-label="第 8 天 · 沙坡尾　距首选约 2.0 公里（直线）" tabindex="0" role="button" transform="translate(352.8 562.1)"><title>第 8 天 · 沙坡尾　距首选约 2.0 公里（直线）</title><path d="M0 0 L-48 -21" stroke="#336d4e" stroke-width="1.5"/><circle r="6.5" fill="#336d4e" stroke="white" stroke-width="2.3"/><text x="-53" y="-15" text-anchor="end" class="label" fill="#336d4e">沙坡尾</text></g>
+        <g class="pin" data-day="3" aria-label="第 3 天 · 演武大桥　距首选约 2.4 公里（直线）" tabindex="0" role="button" transform="translate(370.4 595.5)"><title>第 3 天 · 演武大桥　距首选约 2.4 公里（直线）</title><path d="M0 0 L-20 27" stroke="#336d4e" stroke-width="1.5"/><circle r="6.5" fill="#336d4e" stroke="white" stroke-width="2.3"/><text x="-25" y="33" text-anchor="end" class="label" fill="#336d4e">演武大桥</text></g>
+        <g class="pin" data-day="3" aria-label="第 3 天 · 南普陀寺　距首选约 1.9 公里（直线）" tabindex="0" role="button" transform="translate(445.9 535.7)"><title>第 3 天 · 南普陀寺　距首选约 1.9 公里（直线）</title><path d="M0 0 L-14 -12" stroke="#336d4e" stroke-width="1.5"/><circle r="6.5" fill="#336d4e" stroke="white" stroke-width="2.3"/><text x="-19" y="-6" text-anchor="end" class="label" fill="#336d4e">南普陀寺</text></g>
+        <g class="pin" data-day="3" aria-label="第 3 天 · 厦门大学　距首选约 2.3 公里（直线）" tabindex="0" role="button" transform="translate(460.8 571.4)"><title>第 3 天 · 厦门大学　距首选约 2.3 公里（直线）</title><path d="M0 0 L35 -14" stroke="#336d4e" stroke-width="1.5"/><circle r="6.5" fill="#336d4e" stroke="white" stroke-width="2.3"/><text x="40" y="-8" text-anchor="start" class="label" fill="#336d4e">厦门大学</text></g>
+        <g class="pin" data-day="3" aria-label="第 3 天 · 白城沙滩　距首选约 3.1 公里（直线）" tabindex="0" role="button" transform="translate(509.6 628.9)"><title>第 3 天 · 白城沙滩　距首选约 3.1 公里（直线）</title><path d="M0 0 L-30 28" stroke="#336d4e" stroke-width="1.5"/><circle r="6.5" fill="#336d4e" stroke="white" stroke-width="2.3"/><text x="-35" y="34" text-anchor="end" class="label" fill="#336d4e">白城沙滩</text></g>
+        <g class="pin" data-day="3" aria-label="第 3 天 · 胡里山炮台　距首选约 3.4 公里（直线）" tabindex="0" role="button" transform="translate(539.0 646.1)"><title>第 3 天 · 胡里山炮台　距首选约 3.4 公里（直线）</title><path d="M0 0 L29 10" stroke="#336d4e" stroke-width="1.5"/><circle r="6.5" fill="#336d4e" stroke="white" stroke-width="2.3"/><text x="34" y="16" text-anchor="start" class="label" fill="#336d4e">胡里山炮台</text></g>
+        <g class="pin" data-day="7" aria-label="第 7 天 · 雨林世界　距首选约 1.2 公里（直线）" tabindex="0" role="button" transform="translate(459.1 439.2)"><title>第 7 天 · 雨林世界　距首选约 1.2 公里（直线）</title><path d="M0 0 L30 -29" stroke="#437338" stroke-width="1.5"/><circle r="6.5" fill="#437338" stroke="white" stroke-width="2.3"/><text x="35" y="-23" text-anchor="start" class="label" fill="#437338">雨林世界</text></g>
+        <g class="pin" data-day="7" aria-label="第 7 天 · 多肉植物区　距首选约 1.5 公里（直线）" tabindex="0" role="button" transform="translate(491.1 438.7)"><title>第 7 天 · 多肉植物区　距首选约 1.5 公里（直线）</title><path d="M0 0 L49 6" stroke="#437338" stroke-width="1.5"/><circle r="6.5" fill="#437338" stroke="white" stroke-width="2.3"/><text x="54" y="12" text-anchor="start" class="label" fill="#437338">多肉植物区</text></g>
+        <g class="pin" data-day="7" aria-label="第 7 天 · 钟鼓索道　距首选约 1.5 公里（直线）" tabindex="0" role="button" transform="translate(432.0 498.5)"><title>第 7 天 · 钟鼓索道　距首选约 1.5 公里（直线）</title><path d="M0 0 L54 -2" stroke="#437338" stroke-width="1.5"/><circle r="6.5" fill="#437338" stroke="white" stroke-width="2.3"/><text x="59" y="4" text-anchor="start" class="label" fill="#437338">钟鼓索道</text></g>
+        <g class="pin" data-day="0" aria-label="首选汉庭 · 中山公园　公园南路 11 号" tabindex="0" role="button" transform="translate(368.9 365.2)"><title>首选汉庭 · 中山公园　公园南路 11 号</title><path d="M0 0 L37 -56" stroke="#ba4327" stroke-width="1.5"/><circle r="23" fill="#cb4129" opacity=".14"/><circle r="15" fill="#c83c24" stroke="white" stroke-width="2.5"/><text text-anchor="middle" y="6" font-size="19" fill="white">★</text><rect x="30" y="-75" width="160" height="37" rx="7" fill="#b83b23"/><text x="42" y="-50" text-anchor="start" class="hotel" fill="white">汉庭 · 中山公园</text></g><g transform="translate(20 26)"><path d="M0 -6V0H48.41897233201581V-6" fill="none" stroke="#214c53" stroke-width="2"/><text x="56.41897233201581" y="4" font-size="14">500 m</text></g><text x="710" y="30" font-size="17">↑ 北</text></svg>
+    </div>
+    <div>
+      <div class="map-actions">
+        <button id="zoom-out" aria-label="缩小地图">−</button>
+        <button id="zoom-in" aria-label="放大地图">＋</button>
+        <button id="fit">复位</button>
+      </div>
+      <p id="place" aria-live="polite">点选地名，查看到首选酒店的直线距离。</p>
+      <div id="locations" aria-label="图上地点"></div>
+    </div>
+  </div>
+  <p class="route" id="hotels" hidden>B　汉庭酒店（厦门文灶万象城店）<br>C　全季酒店（厦门中山路镇海路地铁站店）</p>
+  <p class="credit">含可选景点。标注线仅指示位置，直线距离不代表实际路程，鼓浪屿需乘船。酒店点位参考携程。<br>
+  <a href="https://openfreemap.org/">OpenFreeMap</a> · <a href="https://openmaptiles.org/">OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></p>
 </section>
 </main>
 <footer>岛上手记　·　预约规则参考于 2026 年 12 月，实际开放与放票以当期公告为准。</footer>
@@ -318,8 +443,9 @@ function markDay() {
   current = link
   link.setAttribute('aria-current', 'location')
   const box = link.getBoundingClientRect()
+  if (link.hash === "#map") return
   const bounds = nav.getBoundingClientRect()
-  if (box.left < bounds.left || box.right > bounds.right) {
+  if (box.left < bounds.left || box.right > bounds.right - links.at(-1).offsetWidth) {
     nav.scrollLeft += box.left - bounds.left - (nav.clientWidth - box.width) / 2
   }
 }
@@ -384,7 +510,9 @@ function loadBookings() {
   }
   renderBookings()
 }
-document.querySelector('main').addEventListener('change', updateBookings)
+document.querySelector('main').addEventListener('change', event => {
+  if (!event.target.closest('#map')) updateBookings()
+})
 document.querySelector('#reset').addEventListener('click', () => {
   if (!confirm('清除本机的出发日期和全部预约进度？')) return
   departure.value = ''
@@ -398,5 +526,6 @@ addEventListener('storage', event => {
 loadBookings()
 setInterval(() => renderBookings(), 60000)
 </script>
+<script src="./maps/itinerary.js"></script>
 </body>
 </html>
